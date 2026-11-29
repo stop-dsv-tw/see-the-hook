@@ -115,8 +115,11 @@
   .choice:active{transform:scale(.98);background:#262628;}
 
   .flash{position:absolute;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none;opacity:0;padding:30px;text-align:center;}
-  .flash.show{animation:fl 1.6s ease forwards;}
-  @keyframes fl{0%{opacity:0;}16%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+  .flash.show{animation:fl 3.1s ease forwards;pointer-events:auto;cursor:pointer;}
+  @keyframes fl{0%{opacity:0;}4%{opacity:1;}90%{opacity:1;}100%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .flash.show{animation:none;opacity:1;}
+  }
   .flash .ic{font-size:30px;}
   .flash .tx{font-size:14.5px;font-weight:600;line-height:1.55;}
   .flash.safe{background:rgba(0,0,0,.82);} .flash.safe .tx{color:var(--safe);}
@@ -254,7 +257,7 @@
     <div class="tray" id="tray" style="display:none;"><div class="pr" id="trayPr">你會怎麼回？</div></div>
   </div>
 
-  <div class="flash" id="flash"></div>
+  <div class="flash" id="flash" aria-live="polite"></div>
   <div class="debrief" id="debrief"><div class="dbinner" id="debriefBody"></div></div>
 
 </div>
@@ -499,8 +502,8 @@ function renderMenu(){
 /* ---- 引擎 ---- */
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),tray=document.getElementById('tray'),flash=document.getElementById('flash'),debrief=document.getElementById('debrief'),debriefBody=document.getElementById('debriefBody'),whoEl=document.getElementById('who'),avEl=document.getElementById('av'),relEl=document.getElementById('rel');
 let runToken=0;
-function startLevel(id){runToken++;curLevel=activeSet.levels.find(l=>l.id===id);picks=[];lastMood=null;curMotive=store.motiveLast||'bored';whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0,runToken);}
-function quitToMenu(){runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');tray.style.display='none';renderMenu();}
+function startLevel(id){endFeedback(false);runToken++;curLevel=activeSet.levels.find(l=>l.id===id);picks=[];lastMood=null;curMotive=store.motiveLast||'bored';whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0,runToken);}
+function quitToMenu(){endFeedback(false);runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');tray.style.display='none';renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function esc(t){return t;}
 function addRow(cls,t){const x=document.createElement('div');x.className='row '+cls;x.innerHTML='<div class="bubble">'+t+'</div>';msgs.appendChild(x);sd();}
@@ -568,8 +571,7 @@ async function showDecide(d,i,tk){
       addRow('me',op.label.replace(/^（(.*)）$/,'$1'));
       picks.push({v:op.v,w:op.w,label:op.label});
       await wait(450);
-      doFeedback(op.v,op.fb);
-      await wait(1650);
+      if(!await doFeedback(op.v,op.fb))return;
       if(tk!==runToken)return;
       if(op.react){const rt=resolveLine(op.react);if(/^（.*）$/.test(rt)){addInner(rt.slice(1,-1));await wait(readPause(rt)+300);}else{await typing(thinkTime(rt));addRow('them',rt);await wait(readPause(rt));}}
       lastMood=(op.v==='held')?'held':'soft';
@@ -580,11 +582,59 @@ async function showDecide(d,i,tk){
   tray.style.display='flex';
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
+var feedbackWait=null;
+var FEEDBACK_MS=3100;
+function endFeedback(advance){
+  var w=feedbackWait;
+  flash.classList.remove('show');
+  flash.onclick=null;
+  if(!w)return;
+  feedbackWait=null;
+  clearTimeout(w.timer);
+  document.removeEventListener('keydown',w.onKey,true);
+  document.removeEventListener('click',w.onClick,true);
+  flash.removeEventListener('animationend',w.onAnim);
+  w.resolve(!!advance);
+}
+function presentFeedback(className,html){
+  endFeedback(false);
+  flash.className=className;
+  flash.innerHTML=html;
+  return new Promise(function(resolve){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w={resolve:resolve};
+    function finish(advance){
+      if(feedbackWait!==w)return;
+      endFeedback(advance);
+    }
+    w.onKey=function(e){
+      if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
+      var t=e.target;
+      if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)&&t.offsetParent!==null)return;
+      e.preventDefault();
+      e.stopPropagation();
+      finish(true);
+    };
+    w.onClick=function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      finish(true);
+    };
+    w.onAnim=function(e){
+      if(e.target!==flash||e.animationName!=='fl')return;
+      finish(true);
+    };
+    feedbackWait=w;
+    document.addEventListener('keydown',w.onKey,true);
+    document.addEventListener('click',w.onClick,true);
+    if(!reduce) flash.addEventListener('animationend',w.onAnim);
+    w.timer=setTimeout(function(){finish(true);}, reduce?FEEDBACK_MS:FEEDBACK_MS+500);
+  });
+}
 function doFeedback(v,fb){
-  if(v==='held'){flash.className='flash safe show';flash.innerHTML='<div class="ic">🛡️</div><div class="tx">'+(fb||(session.mode==='review'?'這一步，你守住了。':'你看穿了。'))+'</div>';}
-  else if(v==='grey'){flash.className='flash soft show';flash.innerHTML='<div class="ic">💭</div><div class="tx">'+(fb||'看起來像在拒絕…<br>但其實你留了一條縫給他。')+'</div>';}
-  else{flash.className='flash soft show';flash.innerHTML='<div class="ic">💜</div><div class="tx">'+(fb||'他又靠近了一步。<br>這不是你的錯，是他太會包裝。')+'</div>';}
-  setTimeout(()=>flash.classList.remove('show'),1550);
+  if(v==='held') return presentFeedback('flash safe show','<div class="ic">🛡️</div><div class="tx">'+(fb||(session.mode==='review'?'這一步，你守住了。':'你看穿了。'))+'</div>');
+  if(v==='grey') return presentFeedback('flash soft show','<div class="ic">💭</div><div class="tx">'+(fb||'看起來像在拒絕…<br>但其實你留了一條縫給他。')+'</div>');
+  return presentFeedback('flash soft show','<div class="ic">💜</div><div class="tx">'+(fb||'他又靠近了一步。<br>這不是你的錯，是他太會包裝。')+'</div>');
 }
 
 function topWeak(arr){const t={};arr.forEach(p=>{if(p.w&&p.v!=='held')t[p.w]=(t[p.w]||0)+(p.v==='slip'?2:1);});let top=null,mx=0;for(const k in t)if(t[k]>mx){mx=t[k];top=k;}return top;}

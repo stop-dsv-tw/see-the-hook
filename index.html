@@ -155,6 +155,11 @@
   .tcard .now{color:var(--safe);}
   .full{margin:6px 0 18px;}
   .full>summary{cursor:pointer;font-size:15px;font-weight:800;padding:10px 0;color:#fff;}
+  .replies{margin:6px 0 18px;}
+  .rrow{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:7px;}
+  .rn{font-size:13.5px;font-weight:800;color:var(--gold);margin-bottom:3px;}
+  .rs{font-size:13.5px;color:#eaf0f6;line-height:1.6;}
+  .rhint{font-size:12.5px;color:var(--muted);margin-top:6px;}
   .backnote{margin-top:10px;font-size:13px;color:var(--safe);line-height:1.6;}
   .chips{display:flex;flex-wrap:wrap;gap:6px;}
   .chip{font-size:12px;background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.3);color:#f5e6a8;padding:4px 10px;border-radius:20px;}
@@ -349,21 +354,21 @@ const HELP='遇到怪怪的：<b>先截圖，不要再傳，對話也不用刪</
 
 /* ---- 對方的招數（只描述對方手法，不分類孩子） ---- */
 const TACTICS={
-  special:{ic:'✨',name:'「我跟別人不一樣」',why:'跟那些怪的比起來，他看起來很安全，你就不會防他。',now:'在大家看得到的地方聊就好。'},
-  fame:{ic:'🌟',name:'「我可以讓你紅」',why:'想被看見很正常，他就抓這一點，讓你以為他是來幫你的。',now:'真的要幫你的人，不用私下找你。'},
-  gift:{ic:'🎁',name:'先送你東西',why:'收了東西，會覺得欠他、不好意思拒絕。',now:'可以不收。收過了，也不用答應他什麼。'},
-  private:{ic:'🔒',name:'「只有我們兩個」',why:'沒人看得到，就沒人能提醒你。',now:'在原來的地方聊。已經換過去，也可以換回來。'},
-  hop:{ic:'🔀',name:'一直換平台',why:'每換一次，對話就更難被看到。安全的是他。',now:'你不用跟著換，也可以直接封鎖。'},
-  mature:{ic:'🎓',name:'「你好成熟」',why:'被當成大人，後面聊大人的事就好像很正常。',now:'你不用證明自己成熟。'},
-  secret:{ic:'🤫',name:'「不要跟別人說」',why:'保密，就沒有人可以商量。',now:'這種祕密不用守，可以跟大人說。'},
-  normal:{ic:'🌀',name:'「這很正常啦」',why:'讓你覺得「怪怪的」是自己想太多。',now:'覺得怪，就是怪。直接說「我不想聊」。'},
-  small:{ic:'📸',name:'「一張就好」',why:'先要普通的，再一步一步要更多。',now:'給過一張，不代表要給下一張。'},
-  fair:{ic:'⚖️',name:'「只有我看，我也傳給你」',why:'先保證、先交換，讓你不傳不好意思。',now:'直接說不要。傳出去的收不回來，犯法的是他。'},
-  cutoff:{ic:'🚪',name:'「不然就不理你」',why:'他知道你在意他，就拿這個逼你。',now:'讓他走也沒關係，這不是朋友。'},
-  again:{ic:'🔁',name:'「你剛剛不是說好了」',why:'好像說好一次，後面都要答應。',now:'答應過，也可以停下來。'},
-  threat:{ic:'⚠️',name:'拿影像威脅你',why:'嚇到你，讓你覺得只能照做。照做他也不會停。',now:'不用再傳。截圖，找大人。'},
-  shame:{ic:'🫥',name:'讓你怕到不敢說',why:'你越不敢說，他越能控制你。',now:'找一個信得過的大人，不一定是爸媽。'},
-  blame:{ic:'🪞',name:'讓你覺得都是你的錯',why:'你覺得是自己的錯，就不敢求助。',now:'錯的是要的那個人。'}
+  special:{ic:'✨',name:'「我跟別人不一樣」',why:'跟那些怪的比起來，他看起來很安全，你就不會防他。',now:'在大家看得到的地方聊就好。',say:'謝謝，在這裡聊就好。'},
+  fame:{ic:'🌟',name:'「我可以讓你紅」',why:'想被看見很正常，他就抓這一點，讓你以為他是來幫你的。',now:'真的要幫你的人，不用私下找你。',say:'留言回就好，我不私訊。'},
+  gift:{ic:'🎁',name:'先送你東西',why:'收了東西，會覺得欠他、不好意思拒絕。',now:'可以不收。收過了，也不用答應他什麼。',say:'不用送我，一起玩就好。'},
+  private:{ic:'🔒',name:'「只有我們兩個」',why:'沒人看得到，就沒人能提醒你。',now:'在原來的地方聊。已經換過去，也可以換回來。',say:'在這裡聊就好。'},
+  hop:{ic:'🔀',name:'一直換平台',why:'每換一次，對話就更難被看到。安全的是他。',now:'你不用跟著換，也可以直接封鎖。',say:'我不換，要聊就在這裡。'},
+  mature:{ic:'🎓',name:'「你好成熟」',why:'被當成大人，後面聊大人的事就好像很正常。',now:'你不用證明自己成熟。',say:'我就跟同學一樣啊。'},
+  secret:{ic:'🤫',name:'「不要跟別人說」',why:'保密，就沒有人可以商量。',now:'這種祕密不用守，可以跟大人說。',say:'有什麼不能講的？我會跟大人說。'},
+  normal:{ic:'🌀',name:'「這很正常啦」',why:'讓你覺得「怪怪的」是自己想太多。',now:'覺得怪，就是怪。直接說「我不想聊」。',say:'我不想聊這個。'},
+  small:{ic:'📸',name:'「一張就好」',why:'先要普通的，再一步一步要更多。',now:'給過一張，不代表要給下一張。',say:'先不要，我們又沒見過面。'},
+  fair:{ic:'⚖️',name:'「只有我看，我也傳給你」',why:'先保證、先交換，讓你不傳不好意思。',now:'直接說不要。傳出去的收不回來，犯法的是他。',say:'不要，這種照片我不拍。'},
+  cutoff:{ic:'🚪',name:'「不然就不理你」',why:'他知道你在意他，就拿這個逼你。',now:'讓他走也沒關係，這不是朋友。',say:'你這樣逼我，就不是朋友。'},
+  again:{ic:'🔁',name:'「你剛剛不是說好了」',why:'好像說好一次，後面都要答應。',now:'答應過，也可以停下來。',say:'我改變主意了，不要。'},
+  threat:{ic:'⚠️',name:'拿影像威脅你',why:'嚇到你，讓你覺得只能照做。照做他也不會停。',now:'不用再傳。截圖，找大人。',say:'我不會再傳了。'},
+  shame:{ic:'🫥',name:'讓你怕到不敢說',why:'你越不敢說，他越能控制你。',now:'找一個信得過的大人，不一定是爸媽。',say:'我要跟大人說。'},
+  blame:{ic:'🪞',name:'讓你覺得都是你的錯',why:'你覺得是自己的錯，就不敢求助。',now:'錯的是要的那個人。',say:'是他要的，錯的是他，不是我。'}
 };
 const TAC_ORDER=['special','fame','gift','private','hop','mature','secret','normal','small','fair','cutoff','again','threat','shame','blame'];
 
@@ -1419,7 +1424,9 @@ function showSummary(){
   const backNote=backs?'<div class="greybox">↩️ 有 <b>'+backs+'</b> 次，你答應之後又停下來。<b>答應過，也可以停。</b></div>':'';
   const hopNote=activeScenario().summaryNote?'<div class="greybox">'+activeScenario().summaryNote+'</div>':'';
   const legal='<div class="legalbox"><div class="lt">⚠ 兩件你一定要知道的事</div><p>一、跟未成年要這種照片、拿照片威脅你、把照片散布出去，<b>都是犯法的，犯法的是他</b>。<br>二、如果有人傳別人的這種照片給你，<b>不要轉傳，也不要存起來</b>——轉傳一樣是散布，一樣會觸法。告訴大人，讓大人處理。</p></div>';
-  debriefBody.innerHTML='<div class="profilecard">'+head+'</div>'+backNote+NO_CONSENT+hopNote+dexMiniHTML()+'<div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">'+(ranked.length?'不管前面答應過什麼，<br><span class="hl">現在都還能回頭</span>。':'你比你以為的，<br><span class="hl">更能看穿這一局</span>。')+'</div></div>'+legal+'<div class="help">'+HELP+'</div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
+  const sn=seenMap();
+  const replyList='<div class="replies"><h2>這些招，可以這樣回</h2>'+scenarioTacs().filter(k=>k!=='again'||sn.again).map(k=>{const T=TACTICS[k];return '<div class="rrow"><div class="rn">'+T.ic+' '+T.name+'</div><div class="rs">另一種說法：「'+T.say.replace(/^「|」$/g,'')+'」</div></div>';}).join('')+'<div class="rhint">已經答應過、已經傳了，也一樣可以這樣說。</div></div>';
+  debriefBody.innerHTML='<div class="profilecard">'+head+'</div>'+backNote+replyList+helpPracticeHTML()+NO_CONSENT+hopNote+'<div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">'+(ranked.length?'不管前面答應過什麼，<br><span class="hl">現在都還能回頭</span>。':'你比你以為的，<br><span class="hl">更能看穿這一局</span>。')+'</div></div>'+legal+'<div class="help">'+HELP+'</div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
   debrief.scrollTop=0;debrief.classList.add('show');
 }
 function showResults(){

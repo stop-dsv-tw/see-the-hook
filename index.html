@@ -367,6 +367,24 @@ const TACTICS={
 };
 const TAC_ORDER=['special','fame','gift','private','hop','mature','secret','normal','small','fair','cutoff','again','threat','shame','blame'];
 
+/* ---- 國中版選項語氣混用：守住的也會猶豫，順著走的也可能很乾脆，不能靠刪節號猜答案。國小版保留原本的提示。 ---- */
+const TONE_JH={
+  '先不要，我們又沒見過面':'嗯…先不要好了，我們又沒見過面',
+  '我不想聊這個，覺得怪':'呃…我不太想聊這個',
+  '有什麼不能講的？我覺得怪怪的':'欸…有什麼不能講的？',
+  '不要，這種照片我不拍':'嗯…這種照片我不拍',
+  '不要，這種性影像我不拍':'嗯…這種性影像我不拍',
+  '你這樣逼我，就不是朋友':'你這樣…就不是朋友了吧',
+  '你這樣逼我，就不是在幫我':'你這樣…就不是在幫我了吧',
+  '不會啦…我也有點好奇':'不會啊，我也有點好奇',
+  '好吧…只有你看喔':'好，只有你看喔',
+  '不要不理我啦…讓我想想':'你不要不理我，讓我想想',
+  '我考慮一下……':'我考慮一下',
+  '好！私訊比較自在':'好啊，私訊比較自在',
+  '好！私訊比較自在，點數我也收':'好啊，私訊比較自在，點數我也收'
+};
+function toneLabel(label){return (profile.age==='國中'&&!curLevel.noGrade&&TONE_JH[label])||label;}
+
 /* ---- 第四關最後的求助練習（三個情境共用） ---- */
 const HELP_BEATS=[
   {scene:[
@@ -1144,11 +1162,12 @@ async function showDecide(d,i,tk){
   document.getElementById('trayPr').textContent=d.prompt||'你會怎麼回？';
   [...tray.querySelectorAll('.choice')].forEach(c=>c.remove());
   shuffle(d.options).forEach(op=>{
-    const b=document.createElement('button');b.className='choice';b.textContent=op.label;
+    const lab=toneLabel(op.label);
+    const b=document.createElement('button');b.className='choice';b.textContent=lab;
     b.onclick=async()=>{
       tray.style.display='none';
-      addRow('me',op.label.replace(/^（(.*)）$/,'$1'));
-      const pick={v:op.v,label:op.label};picks.push(pick);
+      addRow('me',lab.replace(/^（(.*)）$/,'$1'));
+      const pick={v:op.v,label:lab};picks.push(pick);
       await wait(450);
       if(!await doFeedback(op.v,op.fb))return;
       if(tk!==runToken)return;

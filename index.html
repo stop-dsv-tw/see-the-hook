@@ -124,8 +124,9 @@
   .choice:active{transform:scale(.98);background:#262628;}
 
   .flash{position:absolute;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none;opacity:0;padding:30px;text-align:center;}
-  .flash.show{animation:fl 3.1s ease forwards;pointer-events:auto;cursor:pointer;}
-  @keyframes fl{0%{opacity:0;}4%{opacity:1;}90%{opacity:1;}100%{opacity:0;}}
+  .flash.show{animation:fl .25s ease forwards;pointer-events:auto;cursor:pointer;}
+  @keyframes fl{from{opacity:0;}to{opacity:1;}}
+  .flash .fbtap{font-size:11px;color:#6c6c70;margin-top:6px;}
   @media (prefers-reduced-motion: reduce){
     .flash.show{animation:none;opacity:1;}
   }
@@ -1160,7 +1161,6 @@ async function showDecide(d,i,tk){
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
 var feedbackWait=null;
-var FEEDBACK_MS=3100;
 function endFeedback(advance){
   var w=feedbackWait;
   flash.classList.remove('show');
@@ -1170,16 +1170,15 @@ function endFeedback(advance){
   clearTimeout(w.timer);
   document.removeEventListener('keydown',w.onKey,true);
   document.removeEventListener('click',w.onClick,true);
-  flash.removeEventListener('animationend',w.onAnim);
   w.resolve(!!advance);
 }
+/* 回饋不自動消失；點一下或按 Enter／空白鍵才繼續 */
 function presentFeedback(className,html){
   endFeedback(false);
   flash.className=className;
-  flash.innerHTML=html;
+  flash.innerHTML=html+'<div class="fbtap">點一下繼續</div>';
   return new Promise(function(resolve){
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var w={resolve:resolve};
+    var w={resolve:resolve,t0:Date.now()};
     function finish(advance){
       if(feedbackWait!==w)return;
       endFeedback(advance);
@@ -1190,22 +1189,18 @@ function presentFeedback(className,html){
       if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)&&t.offsetParent!==null)return;
       e.preventDefault();
       e.stopPropagation();
+      if(Date.now()-w.t0<600)return;
       finish(true);
     };
     w.onClick=function(e){
       e.preventDefault();
       e.stopPropagation();
-      finish(true);
-    };
-    w.onAnim=function(e){
-      if(e.target!==flash||e.animationName!=='fl')return;
+      if(Date.now()-w.t0<600)return; /* 避免連點直接跳過 */
       finish(true);
     };
     feedbackWait=w;
     document.addEventListener('keydown',w.onKey,true);
     document.addEventListener('click',w.onClick,true);
-    if(!reduce) flash.addEventListener('animationend',w.onAnim);
-    w.timer=setTimeout(function(){finish(true);}, reduce?FEEDBACK_MS:FEEDBACK_MS+500);
   });
 }
 function doFeedback(v,fb){
@@ -1233,8 +1228,15 @@ function revealTac(id,tk,noQuiz){
       tray.style.display='none';
       const fresh=markSeen(id);
       addTacCard(id,head+(fresh?'　<span class="new">新招數 · 收進圖鑑</span>':''));
-      await wait(1500+Math.min(1500,T.why.length*25));
-      resolve();
+      /* 招數卡翻開後不自動往下，點「繼續」才進下一步 */
+      if(tk!==runToken)return resolve();
+      document.getElementById('trayPr').textContent='看完了嗎？';
+      [...tray.querySelectorAll('.choice')].forEach(c=>c.remove());
+      const nb=document.createElement('button');nb.className='choice';nb.textContent='繼續 ▶';
+      nb.onclick=()=>{tray.style.display='none';resolve();};
+      tray.appendChild(nb);
+      tray.style.display='flex';
+      requestAnimationFrame(()=>requestAnimationFrame(sd));
     };
     if(noQuiz||session.mode==='review'){done('🃏 招數揭曉');return;}
     const pool=Object.keys(TACTICS).filter(k=>k!==id&&k!=='again');

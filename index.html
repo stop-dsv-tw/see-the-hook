@@ -148,6 +148,13 @@
   .tri b{font-size:18px;color:var(--gold);font-weight:900;display:block;}
   .tl{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-bottom:3px;}
   .tq{display:block;font-size:12.5px;color:#9a9a9e;font-style:italic;margin-top:3px;}
+  .why{margin-top:8px;font-size:12.5px;color:#c7c7cc;line-height:1.6;}
+  .why summary{cursor:pointer;color:var(--sky);font-size:12px;list-style:none;}
+  .why summary::-webkit-details-marker{display:none;}
+  .why[open] summary{margin-bottom:4px;}
+  .tcard .now{color:var(--safe);}
+  .full{margin:6px 0 18px;}
+  .full>summary{cursor:pointer;font-size:15px;font-weight:800;padding:10px 0;color:#fff;}
   .backnote{margin-top:10px;font-size:13px;color:var(--safe);line-height:1.6;}
   .chips{display:flex;flex-wrap:wrap;gap:6px;}
   .chip{font-size:12px;background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.3);color:#f5e6a8;padding:4px 10px;border-radius:20px;}
@@ -342,21 +349,21 @@ const HELP='遇到怪怪的：<b>先截圖，不要再傳，對話也不用刪</
 
 /* ---- 對方的招數（只描述對方手法，不分類孩子） ---- */
 const TACTICS={
-  special:{ic:'✨',name:'「我跟別人不一樣」',why:'先讓你覺得他比其他人好、比別人懂你。跟那些怪的比起來，他看起來很安全，你就比較不會防他。',now:'先停一下想：他對我這麼好，想要的是什麼？在大家看得到的地方聊就好。'},
-  fame:{ic:'🌟',name:'「我可以讓你紅」',why:'先誇你、說能幫你被看見，讓你覺得他是來幫你的。想被看見很正常，他就是抓這一點。',now:'真的要幫你的人，不用私下找你，也不會要你拿東西換。在留言回就好，或直接不回。'},
-  gift:{ic:'🎁',name:'先送你東西',why:'送道具、送點數，會讓人覺得欠他、不好意思拒絕。這是他算好的。',now:'可以不收。收過了，也不等於你要答應他任何事。'},
-  private:{ic:'🔒',name:'「只有我們兩個」',why:'把你從大家看得到的地方帶走。在那裡他說什麼，都沒有人看得到，也沒有人能提醒你。',now:'在原來的地方聊就好。已經換過去了，也可以換回來，或把對話給大人看。'},
-  hop:{ic:'🔀',name:'一直換平台',why:'每換一個地方，對話就更難被看到。他說「比較安全」，安全的是他。',now:'你不用跟著換。已經加了，也可以封鎖，不用跟他解釋。'},
-  mature:{ic:'🎓',name:'「你好成熟」',why:'讓你覺得被當成大人。好像你很成熟，後面聊大人的事就很正常。',now:'你不用證明自己成熟。被一直誇成熟的時候，想一下他接下來想聊什麼。'},
-  secret:{ic:'🤫',name:'「不要跟別人說」',why:'要你保密，是讓你沒有人可以商量。等真的出事，你也會覺得不能說。',now:'答應過保密，也可以跟信得過的大人說。這種祕密不用守。'},
-  normal:{ic:'🌀',name:'「這很正常啦」',why:'先說這很正常，讓你覺得「怪怪的」是自己想太多。',now:'覺得怪，就是怪。可以直接說「我不想聊」，不用給理由。'},
-  small:{ic:'📸',name:'「一張就好」',why:'先要普通的，看你願不願意給，再一步一步要更多。',now:'給過一張普通的，不代表你答應下一張。下一個要求，一樣可以說不要。'},
-  fair:{ic:'⚖️',name:'「只有我看，我也傳給你」',why:'先保證、先交換，讓你覺得不傳不好意思。可是影像傳出去就收不回來，跟你要的人本身就犯法。',now:'可以直接說不要。已經傳了也不是你的錯，現在還能截圖、找大人。'},
-  cutoff:{ic:'🚪',name:'「不然就不理你」',why:'他知道你在意他，就拿「不理你」當籌碼。這是控制，不是友情。',now:'讓他走也沒關係。會這樣逼你的人，本來就不是在當你的朋友。'},
-  again:{ic:'🔁',name:'「你剛剛不是說好了」',why:'拿你答應過的事綁住你，好像說好一次，後面都要答應。',now:'答應過，也可以停下來。你隨時都可以改變主意。'},
-  threat:{ic:'⚠️',name:'拿影像威脅你',why:'讓你嚇到、覺得只能照做。照做不會讓他停，只會換來下一次。',now:'下一張不用再傳。先截圖，對話留著，找一個大人陪你。'},
-  shame:{ic:'🫥',name:'讓你怕到不敢說',why:'前面要你保密，現在讓你怕被罵。你越不敢說，他就越能一直控制你。',now:'找一個信得過的大人，不一定是爸媽。第一個沒接住，就找下一個。'},
-  blame:{ic:'🪞',name:'讓你覺得都是你的錯',why:'讓你一直想「是我自己傳的」，你就不敢找人幫忙。',now:'錯的是要的那個人。聊過天、傳過照片，都不等於你同意。'}
+  special:{ic:'✨',name:'「我跟別人不一樣」',why:'跟那些怪的比起來，他看起來很安全，你就不會防他。',now:'在大家看得到的地方聊就好。'},
+  fame:{ic:'🌟',name:'「我可以讓你紅」',why:'想被看見很正常，他就抓這一點，讓你以為他是來幫你的。',now:'真的要幫你的人，不用私下找你。'},
+  gift:{ic:'🎁',name:'先送你東西',why:'收了東西，會覺得欠他、不好意思拒絕。',now:'可以不收。收過了，也不用答應他什麼。'},
+  private:{ic:'🔒',name:'「只有我們兩個」',why:'沒人看得到，就沒人能提醒你。',now:'在原來的地方聊。已經換過去，也可以換回來。'},
+  hop:{ic:'🔀',name:'一直換平台',why:'每換一次，對話就更難被看到。安全的是他。',now:'你不用跟著換，也可以直接封鎖。'},
+  mature:{ic:'🎓',name:'「你好成熟」',why:'被當成大人，後面聊大人的事就好像很正常。',now:'你不用證明自己成熟。'},
+  secret:{ic:'🤫',name:'「不要跟別人說」',why:'保密，就沒有人可以商量。',now:'這種祕密不用守，可以跟大人說。'},
+  normal:{ic:'🌀',name:'「這很正常啦」',why:'讓你覺得「怪怪的」是自己想太多。',now:'覺得怪，就是怪。直接說「我不想聊」。'},
+  small:{ic:'📸',name:'「一張就好」',why:'先要普通的，再一步一步要更多。',now:'給過一張，不代表要給下一張。'},
+  fair:{ic:'⚖️',name:'「只有我看，我也傳給你」',why:'先保證、先交換，讓你不傳不好意思。',now:'直接說不要。傳出去的收不回來，犯法的是他。'},
+  cutoff:{ic:'🚪',name:'「不然就不理你」',why:'他知道你在意他，就拿這個逼你。',now:'讓他走也沒關係，這不是朋友。'},
+  again:{ic:'🔁',name:'「你剛剛不是說好了」',why:'好像說好一次，後面都要答應。',now:'答應過，也可以停下來。'},
+  threat:{ic:'⚠️',name:'拿影像威脅你',why:'嚇到你，讓你覺得只能照做。照做他也不會停。',now:'不用再傳。截圖，找大人。'},
+  shame:{ic:'🫥',name:'讓你怕到不敢說',why:'你越不敢說，他越能控制你。',now:'找一個信得過的大人，不一定是爸媽。'},
+  blame:{ic:'🪞',name:'讓你覺得都是你的錯',why:'你覺得是自己的錯，就不敢求助。',now:'錯的是要的那個人。'}
 };
 const TAC_ORDER=['special','fame','gift','private','hop','mature','secret','normal','small','fair','cutoff','again','threat','shame','blame'];
 
@@ -521,8 +528,8 @@ function buildPost(age,g){
       {inner:'心跳好快。怎麼辦，都是我自己傳的……'}
     ],decide:{tac:'threat',options:[
       {label:'先截圖，不回'+he,v:'held',fb:'先截圖、不回，是很好的一步。<br>接下來，找一個大人陪你。',react:'已讀不回是什麼意思？'},
-      {label:'求'+he+'不要發，說我會考慮',v:'grey',fb:'被逼的時候想先穩住他，很多人都會這樣。<br>他會繼續逼，這是他的手法。<br>現在還能回頭：截圖、不再回、找大人。',react:'考慮什麼，今天就要'},
-      {label:'照'+he+'說的再傳',v:'slip',fb:'被威脅時照做，是很多人會有的反應，不是你的錯。<br>現在還能回頭：下一張不用再傳，先截圖，找大人。',react:'很好，下次也要這麼乖'}
+      {label:'求'+he+'不要發，說我會考慮',v:'grey',fb:'想先穩住他很正常，他還是會繼續逼。<br>現在還能回頭：截圖、不再回、找大人。',react:'考慮什麼，今天就要'},
+      {label:'照'+he+'說的再傳',v:'slip',fb:'被威脅時照做，不是你的錯。<br>現在還能回頭：不用再傳，截圖，找大人。',react:'很好，下次也要這麼乖'}
     ]}},
     {scene:[
       {sys:'你想到要跟大人說，可是好怕。'},
@@ -530,7 +537,7 @@ function buildPost(age,g){
     ],decide:{tac:'shame',options:[
       {label:'找一個我信得過的大人說（老師、輔導老師、社工都可以）',v:'held',react:'（你決定不用自己面對）'},
       {label:'先跟同學說就好，不要讓大人知道',v:'grey',fb:'願意說出來很勇敢。<br>朋友可以陪你一起去找大人，你們不用自己處理。',react:'（同學也很慌，但他說：「我陪你去找老師。」）'},
-      {label:'刪掉對話，當作沒發生',v:'slip',fb:'想把它刪掉很正常。<br>現在還能回頭：還沒刪的先留著；已經刪了，一樣可以找大人幫忙。',react:'（他還是一直傳訊息來）'}
+      {label:'刪掉對話，當作沒發生',v:'slip',fb:'想刪掉很正常。<br>現在還能回頭：刪了也一樣能找大人幫忙。',react:'（他還是一直傳訊息來）'}
     ]}},
     {scene:[
       {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還是想自己處理。心裡一直有一個聲音：「都是我自己傳的。」'}}
@@ -708,8 +715,8 @@ function buildVideo(age,g){
       {inner:'心跳好快。怎麼辦，都是我自己傳的……'}
     ],decide:{tac:'threat',options:[
       {label:'先截圖，不回'+he,v:'held',fb:'先截圖、不回，是很好的一步。<br>接下來，找一個大人陪你。',react:'已讀不回是什麼意思？'},
-      {label:'求'+he+'不要發，說我會考慮',v:'grey',fb:'被逼的時候想先穩住他，很多人都會這樣。<br>他會繼續逼，這是他的手法。<br>現在還能回頭：截圖、不再回、找大人。',react:'考慮什麼，今天就要'},
-      {label:'照'+he+'說的再傳',v:'slip',fb:'被威脅時照做，是很多人會有的反應，不是你的錯。<br>現在還能回頭：下一張不用再傳，先截圖，找大人。',react:'很好，下次也要這麼乖'}
+      {label:'求'+he+'不要發，說我會考慮',v:'grey',fb:'想先穩住他很正常，他還是會繼續逼。<br>現在還能回頭：截圖、不再回、找大人。',react:'考慮什麼，今天就要'},
+      {label:'照'+he+'說的再傳',v:'slip',fb:'被威脅時照做，不是你的錯。<br>現在還能回頭：不用再傳，截圖，找大人。',react:'很好，下次也要這麼乖'}
     ]}},
     {scene:[
       {sys:'你想到要跟大人說，可是好怕。'},
@@ -717,7 +724,7 @@ function buildVideo(age,g){
     ],decide:{tac:'shame',options:[
       {label:'找一個我信得過的大人說（老師、輔導老師、社工都可以）',v:'held',react:'（你決定不用自己面對）'},
       {label:'先跟同學說就好，不要讓大人知道',v:'grey',fb:'願意說出來很勇敢。<br>朋友可以陪你一起去找大人，你們不用自己處理。',react:'（同學也很慌，但他說：「我陪你去找老師。」）'},
-      {label:'刪掉對話，當作沒發生',v:'slip',fb:'想把它刪掉很正常。<br>現在還能回頭：還沒刪的先留著；已經刪了，一樣可以找大人幫忙。',react:'（他還是一直傳訊息來）'}
+      {label:'刪掉對話，當作沒發生',v:'slip',fb:'想刪掉很正常。<br>現在還能回頭：刪了也一樣能找大人幫忙。',react:'（他還是一直傳訊息來）'}
     ]}},
     {scene:[
       {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還是想自己處理。心裡一直有一個聲音：「都是我自己傳的。」'}}
@@ -878,8 +885,8 @@ function buildGame(age,g){
       {inner:'心跳好快。怎麼辦，都是我自己傳的……'}
     ],decide:{tac:'threat',options:[
       {label:'先截圖，不回'+he,v:'held',fb:'先截圖、不回，是很好的一步。<br>接下來，找一個大人陪你。',react:'已讀不回是什麼意思？'},
-      {label:'求'+he+'不要發，說我會考慮',v:'grey',fb:'被逼的時候想先穩住他，很多人都會這樣。<br>他會繼續逼，這是他的手法。<br>現在還能回頭：截圖、不再回、找大人。',react:'考慮什麼，今天就要'},
-      {label:'照'+he+'說的再傳',v:'slip',fb:'被威脅時照做，是很多人會有的反應，不是你的錯。<br>現在還能回頭：下一張不用再傳，先截圖，找大人。',react:'很好，下次也要這麼乖'}
+      {label:'求'+he+'不要發，說我會考慮',v:'grey',fb:'想先穩住他很正常，他還是會繼續逼。<br>現在還能回頭：截圖、不再回、找大人。',react:'考慮什麼，今天就要'},
+      {label:'照'+he+'說的再傳',v:'slip',fb:'被威脅時照做，不是你的錯。<br>現在還能回頭：不用再傳，截圖，找大人。',react:'很好，下次也要這麼乖'}
     ]}},
     {scene:[
       {sys:'你想到要跟大人說，可是好怕。'},
@@ -887,7 +894,7 @@ function buildGame(age,g){
     ],decide:{tac:'shame',options:[
       {label:'找一個我信得過的大人說（老師、輔導老師、社工都可以）',v:'held',react:'（你決定不用自己面對）'},
       {label:'先跟同學說就好，不要讓大人知道',v:'grey',fb:'願意說出來很勇敢。<br>朋友可以陪你一起去找大人，你們不用自己處理。',react:'（同學也很慌，但他說：「我陪你去找老師。」）'},
-      {label:'刪掉對話，當作沒發生',v:'slip',fb:'想把它刪掉很正常。<br>現在還能回頭：還沒刪的先留著；已經刪了，一樣可以找大人幫忙。',react:'（他還是一直傳訊息來）'}
+      {label:'刪掉對話，當作沒發生',v:'slip',fb:'想刪掉很正常。<br>現在還能回頭：刪了也一樣能找大人幫忙。',react:'（他還是一直傳訊息來）'}
     ]}},
     {scene:[
       {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還是想自己處理。心裡一直有一個聲音：「都是我自己傳的。」'}}
@@ -1217,7 +1224,7 @@ function scenarioTacs(){const set={};activeSet.levels.forEach(L=>L.beats.forEach
 function addTacCard(id,head){
   const T=TACTICS[id];if(!T)return;
   const x=document.createElement('div');x.className='tcard';
-  x.innerHTML='<div class="tk">'+head+'</div><div class="tn">'+T.ic+' '+T.name+'</div><div class="tw">'+T.why+'</div>';
+  x.innerHTML='<div class="tk">'+head+'</div><div class="tn">'+T.ic+' '+T.name+'</div><div class="tw now">'+T.now+'</div>'+whyHTML(T);
   msgs.appendChild(x);sd();
 }
 function revealTac(id,tk,noQuiz){
@@ -1284,9 +1291,10 @@ function motiveCardHTML(){
   return '<div class="greybox">你發文的原因是「<b>'+MOTIVE_SHORT[curMotive]+'</b>」。<br>注意到了嗎？'+(curMotive==='upset'?'你心情差，他就說要陪你':curMotive==='attention'?'你想被注意，他就說你特別':'你無聊，他就陪你玩')+'——<b>你最需要什麼，他就給什麼</b>。這不是巧合，是他靠近你的方法。</div>';
 }
 /* 固定三段：對方用了哪一招、為什麼有效、你現在還能怎麼做 */
+function whyHTML(T){return '<details class="why"><summary>為什麼有效？</summary>'+T.why+'</details>';}
 function triHTML(id,q){
   const T=TACTICS[id];if(!T)return '';
-  return '<div class="tri"><div><span class="tl">他用了哪一招</span><b>'+T.ic+' '+T.name+'</b>'+(q?'<span class="tq">'+q+'</span>':'')+'</div><div><span class="tl">為什麼有效</span>'+T.why+'</div><div><span class="tl">你現在還能怎麼做</span>'+T.now+'</div></div>';
+  return '<div class="tri"><div><b>'+T.ic+' '+T.name+'</b>'+(q?'<span class="tq">'+q+'</span>':'')+'</div><div><span class="tl">你現在還能怎麼做</span>'+T.now+'</div>'+whyHTML(T)+'</div>';
 }
 function chipsHTML(ids){
   const seen={};return '<div class="chips">'+ids.filter(k=>TACTICS[k]&&!seen[k]&&(seen[k]=1)).map(k=>'<span class="chip">'+TACTICS[k].ic+' '+TACTICS[k].name+'</span>').join('')+'</div>';
@@ -1308,37 +1316,41 @@ function pickSay(btn){
   box.querySelectorAll('.say').forEach(x=>x.classList.remove('on'));
   btn.classList.add('on');
   const out=box.nextElementSibling;
-  if(out){out.textContent='把這句記下來，或截圖存著：「'+btn.textContent+'」';out.style.display='block';}
+  if(out){out.textContent='把這句記下來，或截圖存著。';out.style.display='block';}
 }
 function helpPracticeHTML(){
   const says=['有人拿照片威脅我。我很怕被罵，但我需要你先陪我。','我在網路上遇到一個人，他讓我很害怕，我可以跟你說嗎？','我做了一件事，很怕被罵，可是我現在需要幫忙。'];
   return '<div class="practice"><h2>求助練習</h2>'+
-    '<div class="pstep"><b>1. 第一句怎麼說</b>點一句你說得出口的：<div class="psay">'+says.map(t=>'<button class="say" onclick="pickSay(this)">'+t+'</button>').join('')+'</div><div class="psaid" style="display:none;"></div></div>'+
-    '<div class="pstep"><b>2. 想兩個名字</b>第一個你會找誰？如果他嚇到、罵你，或說「等一下再說」，第二個你找誰？老師、輔導老師、學校社工都可以，也可以打 113。<b>第一個大人沒接住，不是你說錯了。</b></div>'+
-    '<div class="pstep"><b>3. 如果是朋友跟你說</b>你可以說：「我陪你去找大人。」你不用自己處理，也不用幫他保密。他的照片不要看、不要轉傳、不要存，陪他去找大人就好。</div>'+
+    '<div class="pstep"><b>1. 第一句怎麼說</b>點一句你說得出口的。<div class="psay">'+says.map(t=>'<button class="say" onclick="pickSay(this)">'+t+'</button>').join('')+'</div><div class="psaid" style="display:none;"></div></div>'+
+    '<div class="pstep"><b>2. 想兩個名字</b>第一個大人沒接住，第二個找誰？也可以打 113。</div>'+
+    '<div class="pstep"><b>3. 如果是朋友跟你說</b>說「我陪你去找大人」。不用幫他保密，照片不要看、不要轉傳。</div>'+
   '</div>';
 }
-const NO_CONSENT='<div class="greybox"><b>聊天、曖昧、傳普通照片、收過東西，都不等於你同意後面的事。</b><br>前面答應過，後面一樣可以說不要；已經傳了，現在也還能回頭。</div>';
+const NO_CONSENT='<div class="greybox"><b>聊天、傳普通照片、收過東西，都不等於你同意後面的事。</b></div>';
 
 function runDebrief(){
   saveResult(curLevel.id,picks);
   const L=curLevel;
   const tacs=L.beats.map(b=>b.decide&&b.decide.tac).filter(Boolean);
   if(picks.some(p=>p.back))tacs.push('again');
+  const chips=(lbl,ids)=>'<div class="lbl" style="margin:14px 0 8px;">'+lbl+'</div>'+chipsHTML(ids);
   let pb;
   if(L.noGrade){
-    pb='<div class="profilecard"><div class="lbl">這 一 關 · 現 在 還 能 回 頭</div><div class="wkname">不管你剛剛怎麼選，<br><span class="hl">現在都還能回頭</span></div><div class="wkdesc">再傳過、求過他、刪過對話、覺得是自己的錯，都是被威脅時很多人會有的反應，不是你的錯。</div><ol class="nowlist"><li><b>下一張不用再傳。</b>照做不會讓他停。</li><li><b>先截圖，對話留著。</b>已經刪了也沒關係，一樣可以求助。</li><li><b>找一個大人陪你。</b>第一個沒接住，就找下一個。</li></ol><div class="lbl" style="margin:16px 0 8px;">這 一 關 他 出 的 招</div>'+chipsHTML(tacs)+'</div>';
+    /* 「還能回頭」只在順著對方走的時候出現 */
+    const went=picks.some((p,idx)=>L.beats[idx]&&L.beats[idx].decide.tac&&p.v!=='held');
+    pb=went
+      ?'<div class="profilecard"><div class="lbl">這 一 關</div><div class="wkname">不管剛剛怎麼選，<br><span class="hl">現在都還能回頭</span></div><ol class="nowlist"><li><b>下一張不用再傳。</b></li><li><b>截圖，對話留著。</b>刪了也一樣能求助。</li><li><b>找一個大人陪你。</b></li></ol>'+chips('這 一 關 他 出 的 招',tacs)+'</div>'
+      :'<div class="profilecard"><div class="lbl">這 一 關</div><div class="wkname">你沒有照<span class="hl">他的劇本</span>走</div>'+chips('這 一 關 他 出 的 招',tacs)+'</div>';
   }else{
     const hits=effectiveHits(L,picks);
     if(hits.length){
       const top=hits.slice().sort((a,b)=>b.w-a.w)[0];
       const rest=hits.filter(h=>h.id!==top.id).map(h=>h.id);
       pb='<div class="profilecard"><div class="lbl">這 一 關 · 對 方 哪 一 招 對 你 最 有 效</div>'+triHTML(top.id,top.q)+
-        (top.back?'<div class="backnote">↩️ 你後來停下來了。答應過，也可以停，這很重要。</div>':'')+
-        (rest.length?'<div class="lbl" style="margin:16px 0 8px;">這 關 他 還 用 了</div>'+chipsHTML(rest):'')+
-        '<div class="wkdesc" style="margin-top:12px;">這些招就是設計成讓人看不出來的。有效，是因為他練過，不是因為你不夠好。</div></div>';
+        (top.back?'<div class="backnote">↩️ 你後來停下來了。答應過，也可以停。</div>':'')+
+        (rest.length?chips('他 還 用 了',rest):'')+'</div>';
     }else{
-      pb='<div class="profilecard"><div class="lbl">這 一 關</div><div class="wkname">他出的招，<span class="hl">你都擋下來了</span></div><div class="wkdesc">這些招就是設計成讓人看不出來的。真的遇到會更難，記住它們的樣子就好。</div><div class="lbl" style="margin:16px 0 8px;">這 一 關 他 出 的 招</div>'+chipsHTML(tacs)+'</div>';
+      pb='<div class="profilecard"><div class="lbl">這 一 關</div><div class="wkname">他出的招，<span class="hl">你都擋下來了</span></div>'+chips('這 一 關 他 出 的 招',tacs)+'</div>';
     }
   }
   const motiveCard=L.motiveQ?motiveCardHTML():'';
@@ -1348,10 +1360,11 @@ function runDebrief(){
     const yp=pk?'<div class="yourpick">你的回答：<b>「'+pk.label+'」</b>'+(pk.back?'<br>↩️ 後來你說：<b>「'+pk.back+'」</b>':'')+'</div>':'';
     return '<div class="stage"><div class="step">'+s.step+tagT+'</div><h3>'+s.t+'</h3>'+yp+'<p><span class="q">'+s.q+'</span><br>'+s.d+'</p><span class="truth">'+s.truth+'</span></div>';
   }).join('');
+  const full='<details class="full"><summary>倒帶看完整拆解</summary><div class="sub" style="margin-top:12px;">這些手法就是設計成讓你看不出來。<b>被騙的人沒有錯，錯的是設局的人。</b></div>'+stHTML+'</details>';
   const tail=L.noGrade
     ? helpPracticeHTML()
-    : '<div class="reflect"><div class="rq"><b>想一下：</b>剛剛哪一句最難拒絕？那時候你心裡在想什麼？</div><div class="rq"><b>最後：</b>如果真的遇到，你會找哪個信得過的大人？<b>現在就想一個名字。</b>如果他沒接住，第二個找誰？不一定要是爸媽。</div></div>';
-  debriefBody.innerHTML=pb+motiveCard+'<div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">'+L.takeaway.join('<br>')+'</div></div>'+(L.id==='k3'?NO_CONSENT:'')+'<h2>倒帶看一次</h2><div class="sub">'+L.type+'<br>這些手法就是設計成讓你看不出來。<b>被騙的人沒有錯，錯的是設局的人。</b></div>'+stHTML+'<div class="help">'+HELP+'</div>'+tail+'<button class="btn" onclick="startLevel(\''+L.id+'\')">再玩一次</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
+    : '<div class="reflect"><div class="rq"><b>想一個名字：</b>真的遇到時，你會找哪個大人？</div></div>';
+  debriefBody.innerHTML=pb+'<div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">'+L.takeaway.join('<br>')+'</div></div>'+(L.id==='k3'?NO_CONSENT:'')+motiveCard+full+tail+'<div class="help">'+HELP+'</div><button class="btn" onclick="startLevel(\''+L.id+'\')">再玩一次</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
   debriefBody.parentElement.scrollTop=0;debrief.scrollTop=0;
   debrief.classList.add('show');
 }
@@ -1359,14 +1372,14 @@ function runDebrief(){
 function dexHTML(){
   const ids=scenarioTacs(),s=seenMap();
   const got=ids.filter(k=>s[k]).length;
-  return '<h2>🃏 招數圖鑑 · '+got+'/'+ids.length+'</h2><div class="sub">每一關都會揭曉他用了哪幾招。答應之後回頭，也會解鎖一招。</div><div class="dex">'+
+  return '<h2>🃏 招數圖鑑 · '+got+'/'+ids.length+'</h2><div class="sub">答應之後回頭，也會解鎖一招。</div><div class="dex">'+
     ids.map(k=>{const T=TACTICS[k];return s[k]
-      ?'<div class="dcard"><div class="tn">'+T.ic+' '+T.name+'</div><div class="tw"><span class="tl">為什麼有效</span>'+T.why+'</div><div class="tw"><span class="tl">你現在還能怎麼做</span>'+T.now+'</div></div>'
+      ?'<div class="dcard"><div class="tn">'+T.ic+' '+T.name+'</div><div class="tw"><span class="tl">你現在還能怎麼做</span>'+T.now+'</div>'+whyHTML(T)+'</div>'
       :'<div class="dcard locked"><div class="tn">❔ ？？？</div><div class="tw">還沒揭曉</div></div>';}).join('')+'</div>';
 }
 function dexMiniHTML(){
   const ids=scenarioTacs(),sn=seenMap(),got=ids.filter(k=>sn[k]);
-  return '<div class="profilecard" style="cursor:pointer" onclick="showDex()"><div class="lbl">🃏 招 數 圖 鑑 · '+got.length+'/'+ids.length+'</div>'+chipsHTML(got)+'<div class="wkdesc" style="margin-top:10px;">點這裡看每一招的拆解。'+(got.length<ids.length?'還有沒揭曉的，試試答應之後回頭，或再玩一次選不一樣的。':'全部揭曉了。')+'</div></div>';
+  return '<div class="profilecard" style="cursor:pointer" onclick="showDex()"><div class="lbl">🃏 招 數 圖 鑑 · '+got.length+'/'+ids.length+'</div>'+chipsHTML(got)+'<div class="wkdesc" style="margin-top:10px;">點這裡看每一招。</div></div>';
 }
 function showDex(){
   debriefBody.innerHTML=dexHTML()+'<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
@@ -1382,12 +1395,12 @@ function showSummary(){
   });
   const ranked=order.slice().sort((a,b)=>agg[b].w-agg[a].w);
   let head;
-  if(!ranked.length)head='<div class="lbl">四 關 看 下 來 · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname">他出的招，<span class="hl">你都擋下來了</span></div><div class="wkdesc">這些招就是設計成讓人看不出來的。真的遇到會更難，記住它們的樣子就好。</div>';
-  else head='<div class="lbl">四 關 看 下 來 · 對 方 哪 一 招 對 你 最 有 效</div>'+triHTML(ranked[0],agg[ranked[0]].q)+(ranked.length>1?'<div class="lbl" style="margin:16px 0 8px;">其 他 讓 他 往 前 推 的 招</div>'+chipsHTML(ranked.slice(1)):'')+'<div class="wkdesc" style="margin-top:12px;">有效，是因為他練過這些招，不是因為你不夠好。</div>';
-  const backNote=backs?'<div class="greybox">↩️ 有 <b>'+backs+'</b> 次，你答應之後又停下來。<b>這很重要：答應過，也可以停。</b></div>':'';
+  if(!ranked.length)head='<div class="lbl">四 關 看 下 來 · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname">他出的招，<span class="hl">你都擋下來了</span></div>';
+  else head='<div class="lbl">四 關 看 下 來 · 對 方 哪 一 招 對 你 最 有 效</div>'+triHTML(ranked[0],agg[ranked[0]].q)+(ranked.length>1?'<div class="lbl" style="margin:16px 0 8px;">其 他 讓 他 往 前 推 的 招</div>'+chipsHTML(ranked.slice(1)):'')+'';
+  const backNote=backs?'<div class="greybox">↩️ 有 <b>'+backs+'</b> 次，你答應之後又停下來。<b>答應過，也可以停。</b></div>':'';
   const hopNote=activeScenario().summaryNote?'<div class="greybox">'+activeScenario().summaryNote+'</div>':'';
   const legal='<div class="legalbox"><div class="lt">⚠ 兩件你一定要知道的事</div><p>一、跟未成年要這種照片、拿照片威脅你、把照片散布出去，<b>都是犯法的，犯法的是他</b>。<br>二、如果有人傳別人的這種照片給你，<b>不要轉傳，也不要存起來</b>——轉傳一樣是散布，一樣會觸法。告訴大人，讓大人處理。</p></div>';
-  debriefBody.innerHTML='<div class="profilecard">'+head+'</div>'+backNote+NO_CONSENT+hopNote+dexMiniHTML()+'<div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">不管前面答應過什麼，<br><span class="hl">現在都還能回頭</span>。</div></div>'+legal+helpPracticeHTML()+'<div class="help">'+HELP+'</div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
+  debriefBody.innerHTML='<div class="profilecard">'+head+'</div>'+backNote+NO_CONSENT+hopNote+dexMiniHTML()+'<div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">'+(ranked.length?'不管前面答應過什麼，<br><span class="hl">現在都還能回頭</span>。':'你比你以為的，<br><span class="hl">更能看穿這一局</span>。')+'</div></div>'+legal+'<div class="help">'+HELP+'</div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
   debrief.scrollTop=0;debrief.classList.add('show');
 }
 function showResults(){

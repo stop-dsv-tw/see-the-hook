@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  看穿這一局｜見面之後
+  給跟網路上認識的人見面後，發現自己被拍了性影像的孩子。
+  不計分、不闖關：依「你是怎麼發現的」分流到現在可以做的事，最後是求助練習。
+  細節（驗傷、報案、下架流程）留給陪同的大人與家長版 parent-next-step。
+
+  製作：張博鈞
+  © 2026 張博鈞，採 CC BY-NC 4.0 授權：可自由分享與改作，需標示作者、不得商業使用。
+  本工具為個人製作，不代表任何機關立場。
+  ============================================================
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="author" content="張博鈞">
+<meta name="copyright" content="© 2026 張博鈞，採 CC BY-NC 4.0 授權：可自由分享與改作，需標示作者、不得商業使用。">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<title>見面之後｜看穿這一局</title>
+<style>
+  :root{--bg:#000;--ink:#fff;--muted:#a8a8a8;--line:#262626;--card:#121212;--field:#1a1a1a;--safe:#30d158;--warn:#ed4956;--sky:#64d2ff;--gold:#ffd60a;--soft:#b39ddb;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,'Noto Sans TC',sans-serif;background:radial-gradient(900px 500px at 50% -10%,#101a20 0%,#000 60%);color:var(--ink);min-height:100vh;min-height:100dvh;line-height:1.7;padding:0 14px 40px;}
+  .bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;padding:12px 0 10px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(#000 70%,rgba(0,0,0,0));}
+  .bar .t{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:1px;}
+  .exit{background:var(--warn);color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;}
+  main{max-width:520px;margin:0 auto;}
+  h1{font-size:28px;font-weight:900;line-height:1.25;margin:10px 0 8px;}
+  h2{font-size:19px;font-weight:900;margin-bottom:10px;}
+  p{font-size:15px;color:#e5e5ea;margin-bottom:8px;}
+  .lead{color:#c7c7cc;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;}
+  .warnbox{background:rgba(237,73,86,.1);border:1px solid rgba(237,73,86,.4);border-radius:14px;padding:14px;font-size:14px;line-height:1.7;margin:12px 0;}
+  .warnbox b{color:var(--warn);}
+  .facts{list-style:none;counter-reset:f;}
+  .facts li{counter-increment:f;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:15.5px;}
+  .facts li:first-child{border-top:none;}
+  .facts li::before{content:counter(f);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:rgba(48,209,88,.15);color:var(--safe);font-weight:900;text-align:center;line-height:28px;font-size:14px;}
+  .facts b{color:var(--safe);}
+  .opts{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+  .opt{text-align:left;background:var(--field);border:1.5px solid #2c2c2e;color:#fff;border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;cursor:pointer;line-height:1.5;}
+  .opt.on{border-color:var(--sky);background:rgba(100,210,255,.08);}
+  .opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;}
+  .route{display:none;margin-top:12px;border-left:3px solid var(--sky);padding:4px 0 4px 14px;}
+  .route.on{display:block;}
+  .route.hot{border-left-color:var(--warn);}
+  .route h3{font-size:16px;margin-bottom:6px;}
+  .route.hot h3{color:var(--warn);}
+  .route ol{padding-left:20px;}
+  .route li{font-size:15px;margin-bottom:6px;color:#e5e5ea;}
+  .body{background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.35);}
+  .body h2{color:var(--gold);}
+  .say{display:flex;flex-direction:column;gap:8px;}
+  .say button{text-align:left;background:var(--field);border:1.5px solid #2c2c2e;color:#fff;border-radius:14px 14px 14px 4px;padding:11px 14px;font-size:15px;font-family:inherit;cursor:pointer;}
+  .say button.on{border-color:var(--safe);background:rgba(48,209,88,.1);}
+  .picked{display:none;margin-top:10px;font-size:14px;color:var(--safe);}
+  .picked.on{display:block;}
+  input.name{width:100%;background:var(--field);border:1.5px solid #2c2c2e;border-radius:11px;padding:11px 13px;font-size:15px;color:#fff;font-family:inherit;margin:6px 0 4px;}
+  input.name:focus{outline:none;border-color:var(--safe);}
+  .note{font-size:12.5px;color:var(--muted);}
+  .who li{font-size:15px;margin:0 0 6px 20px;color:#e5e5ea;}
+  .res{display:flex;flex-direction:column;gap:8px;}
+  .res a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--field);border:1px solid #2c2c2e;border-radius:12px;padding:11px 14px;color:#fff;text-decoration:none;font-size:14.5px;}
+  .res a span{color:var(--muted);font-size:12.5px;display:block;}
+  .res a i{font-style:normal;color:var(--safe);font-weight:800;white-space:nowrap;}
+  .btn{display:block;width:100%;background:var(--safe);color:#000;border:none;border-radius:14px;padding:14px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;margin-top:10px;}
+  .ghost{background:transparent;color:#fff;border:1.5px solid #3a3a3c;}
+  #gate{display:block;} #page{display:none;}
+  .adult{font-size:13.5px;color:#c7c7cc;}
+  .adult a{color:var(--sky);}
+  .credit{text-align:center;font-size:11px;color:#48484a;margin-top:20px;letter-spacing:.5px;}
+</style>
+</head>
+<body>
+<div class="bar"><span class="t">看穿這一局｜見面之後</span><button class="exit" id="exit" aria-label="快速離開這個頁面">快速離開</button></div>
+<main>
+
+<section id="gate">
+  <h1>見面之後</h1>
+  <p class="lead">給跟網路上認識的人見過面，後來發現自己被拍了的你。這一頁沒有題目、不算分，只整理你現在可以做的事。</p>
+  <div class="warnbox">
+    <b>請找一個你信得過的大人陪你一起看。</b>國小的同學，一定要有大人陪著。<br>
+    這一頁會提到見面之後可能發生的事，看的時候覺得難受，可以先停下來，跟陪你的大人說。
+  </div>
+  <div class="warnbox" style="background:rgba(100,210,255,.06);border-color:rgba(100,210,255,.35);">
+    <b style="color:var(--sky);">給陪同的大人：</b>請全程陪同，不要讓孩子單獨使用。不用在這裡問細節，先讓孩子知道你站在他這邊。家長可以看<a href="https://stop-dsv-tw.github.io/parent-next-step/" style="color:var(--sky);">「先接住，再處理」</a>的「見面後被拍了性影像」一頁，裡面有驗傷、報案與下架的做法。
+  </div>
+  <button class="btn" id="go">有大人陪我，開始看</button>
+  <p class="note" style="margin-top:8px;text-align:center;">現在身邊沒有大人，也可以先打 113，有社工 24 小時接聽。</p>
+</section>
+
+<section id="page">
+
+  <div class="card">
+    <h2>先知道這 4 件事</h2>
+    <ol class="facts">
+      <li>答應見面，<b>不等於答應後面發生的事</b>。</li>
+      <li>沒經過你同意就拍，<b>犯法的是拍的人</b>。</li>
+      <li>被拍了，<b>不等於答應被散布</b>。把影像散布出去的人，也是犯法的。</li>
+      <li>你有喝東西、有答應去某個地方、有說過喜歡他，<b>都不會讓錯變成你的</b>。</li>
+    </ol>
+  </div>
+
+  <div class="card body">
+    <h2>如果那天，對方碰了你的身體</h2>
+    <p>先不要洗澡，那天穿的衣服不要洗，然後告訴大人，<b>儘快一起去醫院</b>。醫院可以幫你檢查，也可以處理你擔心的懷孕或生病。接下來怎麼做，交給陪你的大人和社工。</p>
+  </div>
+
+  <div class="card">
+    <h2>你是怎麼發現的？</h2>
+    <p class="lead">選最接近的一個就好，沒有對錯。選了之後，下面會出現你現在可以做的事。</p>
+    <div class="opts" id="opts">
+      <button class="opt" data-r="sent">有人把影片或照片傳給我看</button>
+      <button class="opt" data-r="heard">同學說他看到了<small>我自己還沒看到</small></button>
+      <button class="opt" data-r="threat">對方拿影片要我再出來，或要我給更多<small>這一個比較急，請先看</small></button>
+      <button class="opt" data-r="unsure">我覺得那天好像被拍了，還沒看到影片</button>
+    </div>
+
+    <div class="route" id="r-sent">
+      <h3>有人把影片或照片傳給你看</h3>
+      <ol>
+        <li>不要轉傳，也不要存到手機或雲端。轉傳一樣是散布。</li>
+        <li>先截圖記下：是誰傳的、在哪個群組或網址、什麼時間。截圖對話和帳號就好，不用截影像本身。</li>
+        <li>告訴大人。性影像處理中心可以幫忙讓平台把影片拿下來。</li>
+      </ol>
+    </div>
+    <div class="route" id="r-heard">
+      <h3>同學說他看到了</h3>
+      <ol>
+        <li>不用自己去找那個影片來確認。</li>
+        <li>問同學在哪裡看到的、是誰傳的，把這些記下來。</li>
+        <li>請同學不要轉傳。也可以請他陪你一起去找老師或大人，他不用幫任何人保密。</li>
+      </ol>
+    </div>
+    <div class="route hot" id="r-threat">
+      <h3>對方拿影片要你再出來，這是危險的</h3>
+      <ol>
+        <li>不要去，不要回，也不要再傳任何東西。照他說的做，只會換來下一次。</li>
+        <li>先截圖對方的帳號、個人頁和威脅你的訊息，截好再封鎖。</li>
+        <li>馬上告訴大人，請大人打 110。</li>
+      </ol>
+    </div>
+    <div class="route" id="r-unsure">
+      <h3>覺得被拍了，但還沒看到</h3>
+      <ol>
+        <li>不用自己去問對方，也不要跟他要影片。</li>
+        <li>你們的對話、約見面的訊息先不要刪，截圖留下來。</li>
+        <li>告訴大人。不知道要不要講，也可以先打 113 問問看該怎麼做。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>求助練習：第一句怎麼開口</h2>
+    <p class="lead">選一句你說得出口的。說得不完整也沒關係，大人會接著問。</p>
+    <div class="say" id="say">
+      <button>我跟網路上認識的人見面，發生了一些事，我需要幫忙。</button>
+      <button>有人在傳我的影片，我很怕，你可以陪我嗎？</button>
+      <button>我做了一件事，很怕被罵，可是我現在需要幫忙。</button>
+      <button>我不知道怎麼講，可以先陪我一下嗎？</button>
+    </div>
+    <p class="picked" id="picked">好，就用這一句。說出口的那一刻，你就不用自己一個人面對了。</p>
+  </div>
+
+  <div class="card">
+    <h2>第一個大人沒接住，再找下一個</h2>
+    <p>有些大人聽到會先嚇到，說出不好聽的話。那是他嚇到了，不是你做錯了。你可以再找下一個：</p>
+    <ul class="who">
+      <li>爸媽或家裡其他大人</li>
+      <li>導師、輔導老師、學校護理師</li>
+      <li>打 113，有社工 24 小時接聽</li>
+    </ul>
+    <p style="margin-top:8px;">朋友可以陪你去說。朋友也不用替對方保密。</p>
+    <p style="margin-top:10px;"><b>現在想一個你信得過的大人：</b></p>
+    <input class="name" placeholder="寫下他的名字（只留在這個畫面，不會被存起來）" aria-label="一個你信得過的大人">
+    <input class="name" placeholder="再想一個備用的" aria-label="備用的大人">
+  </div>
+
+  <div class="card">
+    <h2>可以找誰</h2>
+    <div class="res">
+      <a href="tel:113"><div>113 保護專線<span>24 小時，社工接聽</span></div><i>撥 113</i></a>
+      <a href="tel:110"><div>110 報案<span>對方在逼你、威脅你，或約你再出來</span></div><i>撥 110</i></a>
+      <a href="https://siarc.mohw.gov.tw/" target="_blank" rel="noopener"><div>衛福部 性影像處理中心<span>幫忙讓平台拿下影片；專線 02-6605-7373（9:00–22:00）</span></div><i>開啟</i></a>
+      <a href="https://www.web885.org.tw/" target="_blank" rel="noopener"><div>Web885 網路諮詢熱線<span>台灣展翅協會，可以先問問看</span></div><i>開啟</i></a>
+    </div>
+  </div>
+
+  <p class="adult">陪同的大人：驗傷、報案、減述與下架的做法，請看<a href="https://stop-dsv-tw.github.io/parent-next-step/">「先接住，再處理」</a>的「見面後被拍了性影像」一頁。</p>
+  <a class="btn ghost" href="../" style="text-align:center;text-decoration:none;">回到看穿這一局</a>
+  <div class="credit">© 2026 張博鈞・CC BY-NC 4.0・本工具為個人製作，不代表任何機關立場</div>
+</section>
+
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  $('exit').onclick=function(){ location.replace('https://www.google.com/'); };
+  $('go').onclick=function(){ $('gate').style.display='none'; $('page').style.display='block'; window.scrollTo(0,0); };
+  var opts=document.querySelectorAll('#opts .opt');
+  Array.prototype.forEach.call(opts,function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(opts,function(x){x.classList.toggle('on',x===b);});
+      Array.prototype.forEach.call(document.querySelectorAll('.route'),function(r){r.classList.remove('on');});
+      var r=$('r-'+b.dataset.r); r.classList.add('on');
+      r.scrollIntoView({behavior:'smooth',block:'nearest'});
+    };
+  });
+  var says=document.querySelectorAll('#say button');
+  Array.prototype.forEach.call(says,function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(says,function(x){x.classList.toggle('on',x===b);});
+      $('picked').classList.add('on');
+    };
+  });
+})();
+</script>
+<script data-goatcounter="https://stop-dsv-tw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

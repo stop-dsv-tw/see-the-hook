@@ -1084,7 +1084,7 @@ function renderMenu(){
   dx.onclick=()=>showDex();chatlist.appendChild(dx);
   const left=lv.filter(L=>!isDone(L.id)).length,unlocked=left<=0;
   const sr=document.createElement('div');sr.className='chatrow summary'+(unlocked?'':' locked');
-  sr.innerHTML='<div class="av">'+(unlocked?'📋':'🔒')+'</div><div class="ct"><div class="nm" style="color:'+(unlocked?'var(--gold)':'#666')+'">對方哪一招對你最有效</div><div class="pv">'+(unlocked?'四關都破了 · 點開看總結':'還差 '+left+' 關，就能解鎖')+'</div></div>';
+  sr.innerHTML='<div class="av">'+(unlocked?'📋':'🔒')+'</div><div class="ct"><div class="nm" style="color:'+(unlocked?'var(--gold)':'#666')+'">這一局他用了哪些招</div><div class="pv">'+(unlocked?'四關都破了 · 點開看總結':'還差 '+left+' 關，就能解鎖')+'</div></div>';
   if(unlocked)sr.onclick=()=>showSummary();
   chatlist.appendChild(sr);
   const bag=bucket();
@@ -1370,7 +1370,7 @@ function runDebrief(){
     if(hits.length){
       const top=hits.slice().sort((a,b)=>b.w-a.w)[0];
       const rest=hits.filter(h=>h.id!==top.id).map(h=>h.id);
-      pb='<div class="profilecard"><div class="lbl">這 一 關 · 對 方 哪 一 招 對 你 最 有 效</div>'+triHTML(top.id,top.q)+
+      pb='<div class="profilecard"><div class="lbl">這 一 關 · 他 用 了 哪 些 招</div>'+triHTML(top.id,top.q)+
         (top.back?'<div class="backnote">↩️ 你後來停下來了。答應過，也可以停。</div>':'')+
         (rest.length?chips('他 還 用 了',rest):'')+'</div>';
     }else{
@@ -1419,8 +1419,8 @@ function showSummary(){
   });
   const ranked=order.slice().sort((a,b)=>agg[b].w-agg[a].w);
   let head;
-  if(!ranked.length)head='<div class="lbl">四 關 看 下 來 · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname">他出的招，<span class="hl">你都擋下來了</span></div>';
-  else head='<div class="lbl">四 關 看 下 來 · 對 方 哪 一 招 對 你 最 有 效</div>'+triHTML(ranked[0],agg[ranked[0]].q)+(ranked.length>1?'<div class="lbl" style="margin:16px 0 8px;">其 他 讓 他 往 前 推 的 招</div>'+chipsHTML(ranked.slice(1)):'')+'';
+  if(!ranked.length)head='<div class="lbl">四 關 看 下 來 · 他 用 了 哪 些 招</div><div class="wkname">他出的招，<span class="hl">你都擋下來了</span></div>';
+  else head='<div class="lbl">四 關 看 下 來 · 他 用 了 哪 些 招</div>'+triHTML(ranked[0],agg[ranked[0]].q)+(ranked.length>1?'<div class="lbl" style="margin:16px 0 8px;">其 他 讓 他 往 前 推 的 招</div>'+chipsHTML(ranked.slice(1)):'')+'';
   const backNote=backs?'<div class="greybox">↩️ 有 <b>'+backs+'</b> 次，你答應之後又停下來。<b>答應過，也可以停。</b></div>':'';
   const hopNote=activeScenario().summaryNote?'<div class="greybox">'+activeScenario().summaryNote+'</div>':'';
   const legal='<div class="legalbox"><div class="lt">⚠ 兩件你一定要知道的事</div><p>一、跟未成年要這種照片、拿照片威脅你、把照片散布出去，<b>都是犯法的，犯法的是他</b>。<br>二、如果有人傳別人的這種照片給你，<b>不要轉傳，也不要存起來</b>——轉傳一樣是散布，一樣會觸法。告訴大人，讓大人處理。</p></div>';

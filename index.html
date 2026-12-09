@@ -1181,7 +1181,7 @@ async function showDecide(d,i,tk){
       if(op.v==='slip'&&op.back&&!curLevel.noGrade){
         const went=await offerBack(op,tk);
         if(tk!==runToken)return;
-        if(went){pick.back=op.back;lastMood='held';}
+        if(went){pick.back=(went==='pause')?PAUSE_BACK:op.back;lastMood='held';}
       }
       if(d.tac){await revealTac(d.tac,tk,!!curLevel.noGrade);if(tk!==runToken)return;}
       runBeats(i+1,tk);
@@ -1283,14 +1283,29 @@ function revealTac(id,tk,noQuiz){
     requestAnimationFrame(()=>requestAnimationFrame(sd));
   });
 }
-/* 答應之後，還可以回頭 */
+/* 答應之後，還可以回頭：直接收回，或先不回、去找人說（比照 boundaries） */
+const PAUSE_BACK='（先不回，去找一個信得過的人說）';
+function isPauseBack(b){return b===PAUSE_BACK;}
+function backLine(b,pre){return isPauseBack(b)?'↩️ 後來：<b>先不回，去找一個信得過的人說</b>':'↩️ '+pre+'<b>「'+b+'」</b>';}
 function offerBack(op,tk){
   return new Promise(resolve=>{
     if(tk!==runToken)return resolve(false);
     document.getElementById('trayPr').textContent='剛剛答應了。想回頭嗎？';
     [...tray.querySelectorAll('.choice')].forEach(c=>c.remove());
     const bBack=document.createElement('button');bBack.className='choice back';bBack.textContent='↩️ '+op.back;
+    const bPause=document.createElement('button');bPause.className='choice back';bPause.textContent='🤝 先不回，去找一個信得過的人說';
     const bGo=document.createElement('button');bGo.className='choice';bGo.textContent='先這樣，繼續聊';
+    bPause.onclick=async()=>{
+      tray.style.display='none';
+      addSys(PAUSE_BACK);
+      await typing(1300);if(tk!==runToken)return resolve(false);
+      addRow('them','你剛剛不是說好了嗎？');
+      await wait(700);if(tk!==runToken)return resolve(false);
+      await presentFeedback('flash safe show','<div class="ic">↩️</div><div class="tx">不用馬上回他。<br>答應過，也可以先停下來找人說。<br><span style="font-size:.85em;opacity:.8">這關最後有「求助練習」，可以先想好第一句怎麼說。</span></div>');
+      if(tk!==runToken)return resolve(false);
+      await revealTac('again',tk,true);
+      resolve('pause');
+    };
     bBack.onclick=async()=>{
       tray.style.display='none';
       addRow('me',op.back);
@@ -1303,7 +1318,7 @@ function offerBack(op,tk){
       resolve(true);
     };
     bGo.onclick=()=>{tray.style.display='none';resolve(false);};
-    tray.appendChild(bBack);tray.appendChild(bGo);
+    tray.appendChild(bBack);tray.appendChild(bPause);tray.appendChild(bGo);
     tray.style.display='flex';
     requestAnimationFrame(()=>requestAnimationFrame(sd));
   });
@@ -1382,11 +1397,11 @@ function runDebrief(){
   const stHTML=L.stages.map((s,idx)=>{
     const pk=picks[idx];const b=L.beats[idx];const tac=b&&b.decide&&b.decide.tac;
     const tagT=tac&&TACTICS[tac]?'<span class="stac">'+TACTICS[tac].ic+' '+TACTICS[tac].name+'</span>':'';
-    const yp=pk?'<div class="yourpick">你的回答：<b>「'+pk.label+'」</b>'+(pk.back?'<br>↩️ 後來你說：<b>「'+pk.back+'」</b>':'')+'</div>':'';
+    const yp=pk?'<div class="yourpick">你的回答：<b>「'+pk.label+'」</b>'+(pk.back?'<br>'+backLine(pk.back,'後來你說：'):'')+'</div>':'';
     return '<div class="stage"><div class="step">'+s.step+tagT+'</div><h3>'+s.t+'</h3>'+yp+'<p><span class="q">'+s.q+'</span><br>'+s.d+'</p><span class="truth">'+s.truth+'</span></div>';
   }).join('');
   const full='<details class="full"><summary>倒帶看完整拆解</summary><div class="sub" style="margin-top:12px;">這些手法就是設計成讓你看不出來。<b>被騙的人沒有錯，錯的是設局的人。</b></div>'+stHTML+'</details>';
-  const tail=L.noGrade
+  const tail=(L.noGrade||picks.some(p=>isPauseBack(p.back)))
     ? helpPracticeHTML()
     : '<div class="reflect"><div class="rq"><b>想一個名字：</b>真的遇到時，你會找哪個大人？</div></div>';
   debriefBody.innerHTML=pb+'<div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">'+L.takeaway.join('<br>')+'</div></div>'+(L.id==='k3'?NO_CONSENT:'')+motiveCard+full+tail+'<div class="help">'+HELP+'</div><button class="btn" onclick="startLevel(\''+L.id+'\')">再玩一次</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
@@ -1444,7 +1459,7 @@ function showResults(){
     asList(first).forEach((p,idx)=>{
       const st=L.stages[idx]||{};const b=L.beats[idx];const tac=b&&b.decide&&b.decide.tac;const T=tac&&TACTICS[tac];
       const q=T?'對方：'+T.ic+' '+T.name+'　'+(st.q||''):'〔'+(st.t||'')+'〕'+(st.q||'');
-      html+='<div class="rvrow"><div class="rvq">'+q+'</div><div class="rvans"><span class="rvlabel">孩子：「'+p.label+'」'+(p.back?'<br>↩️ 後來說：「'+p.back+'」':'')+'</span></div></div>';
+      html+='<div class="rvrow"><div class="rvq">'+q+'</div><div class="rvans"><span class="rvlabel">孩子：「'+p.label+'」'+(p.back?'<br>'+backLine(p.back,'後來說：'):'')+'</span></div></div>';
     });
     html+='</div>';
   });

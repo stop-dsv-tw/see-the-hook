@@ -1315,7 +1315,7 @@ function motiveCardHTML(){
   return '<div class="greybox">你發文的原因是「<b>'+MOTIVE_SHORT[curMotive]+'</b>」。<br>注意到了嗎？'+(curMotive==='upset'?'你心情差，他就說要陪你':curMotive==='attention'?'你想被注意，他就說你特別':'你無聊，他就陪你玩')+'——<b>你最需要什麼，他就給什麼</b>。這不是巧合，是他靠近你的方法。</div>';
 }
 /* 固定三段：對方用了哪一招、為什麼有效、你現在還能怎麼做 */
-function whyHTML(T){return '<details class="why"><summary>為什麼有效？</summary>'+T.why+'</details>';}
+function whyHTML(T){return '<details class="why"><summary>這招為什麼有效？</summary>'+T.why+'</details>';}
 function triHTML(id,q){
   const T=TACTICS[id];if(!T)return '';
   return '<div class="tri"><div><b>'+T.ic+' '+T.name+'</b>'+(q?'<span class="tq">'+q+'</span>':'')+'</div><div><span class="tl">你現在還能怎麼做</span>'+T.now+'</div>'+whyHTML(T)+'</div>';

@@ -47,8 +47,8 @@
   .gq{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:7px;}
   .gateinput{width:100%;background:var(--field);border:1.5px solid #2c2c2e;border-radius:11px;padding:11px 13px;font-size:14px;color:#fff;font-family:inherit;margin-bottom:13px;}
   .gateinput:focus{outline:none;border-color:var(--safe);}
-  .gateinput::placeholder{color:#6c6c70;}
-  .credit{text-align:center;font-size:11px;color:#48484a;margin-top:14px;letter-spacing:.5px;}
+  .gateinput::placeholder{color:#8e8e93;}
+  .credit{text-align:center;font-size:11px;color:#8e8e93;margin-top:14px;letter-spacing:.5px;}
 
   #cover{height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;padding:12px 0 8px;}
   .cover{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;padding:0 26px 8px;}
@@ -80,7 +80,7 @@
   .listhead{padding:40px 20px 14px;border-bottom:1px solid var(--line);position:relative;}
   .listhead h2{font-size:26px;font-weight:900;}
   .listhead .who{font-size:12px;color:var(--muted);margin-top:3px;}
-  .listhead .chg{position:absolute;right:18px;top:46px;background:none;border:none;color:#3797f0;font-size:14px;cursor:pointer;font-family:inherit;}
+  .listhead .chg{position:absolute;right:10px;top:38px;padding:8px;background:none;border:none;color:#3797f0;font-size:14px;cursor:pointer;font-family:inherit;}
   .listnote{padding:14px 20px;font-size:12.5px;color:var(--muted);line-height:1.8;border-bottom:1px solid var(--line);}
   .listnote b{color:#fff;}
   .chatrow{display:flex;align-items:center;gap:13px;padding:14px 18px;cursor:pointer;border-bottom:1px solid var(--line);transition:.12s;}
@@ -92,13 +92,13 @@
   .chatrow .tag{font-size:10px;color:var(--muted);font-weight:400;}
   .chatrow.done .ct .nm::after{content:'✓';font-size:11px;color:var(--safe);}
   .chatrow.summary{border-top:1px solid var(--line);background:#0a0a0a;}
-  .chatrow.summary.locked{opacity:.55;cursor:default;}
+  .chatrow.summary.locked{opacity:.8;cursor:default;}
   .chatrow.summary .av{background:linear-gradient(135deg,#3a2f00,#1a1500);}
 
   .chat{display:none;flex-direction:column;flex:1;height:100%;min-height:0;}
   .chat.active{display:flex;}
   .chathead{display:flex;align-items:center;gap:11px;padding:34px 14px 11px;border-bottom:1px solid var(--line);background:#0a0a0a;flex-shrink:0;}
-  .chathead .bk{background:none;border:none;color:#3797f0;font-size:24px;cursor:pointer;padding:0 2px;}
+  .chathead .bk{background:none;border:none;color:#3797f0;font-size:24px;cursor:pointer;padding:0 10px;margin-left:-8px;min-height:36px;}
   .chathead .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,#3a3a3c,#1c1c1e);}
   .chathead .nm{font-size:15px;font-weight:600;}
   .chathead .rel{font-size:11px;color:var(--muted);}
@@ -126,7 +126,7 @@
   .flash{position:absolute;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none;opacity:0;padding:30px;text-align:center;}
   .flash.show{animation:fl .25s ease forwards;pointer-events:auto;cursor:pointer;}
   @keyframes fl{from{opacity:0;}to{opacity:1;}}
-  .flash .fbtap{font-size:11px;color:#6c6c70;margin-top:6px;}
+  .flash .fbtap{font-size:11px;color:#8e8e93;margin-top:6px;}
   @media (prefers-reduced-motion: reduce){
     .flash.show{animation:none;opacity:1;}
   }
@@ -135,8 +135,8 @@
   .flash.safe{background:rgba(0,0,0,.82);} .flash.safe .tx{color:var(--safe);}
   .flash.soft{background:rgba(0,0,0,.82);} .flash.soft .tx{color:#c7c7cc;}
 
-  .debrief{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s;}
-  .debrief.show{opacity:1;pointer-events:auto;}
+  .debrief{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s,visibility .4s;visibility:hidden;}
+  .debrief.show{opacity:1;visibility:visible;pointer-events:auto;}
   .dbinner{padding:40px 22px 30px;}
   .profilecard{background:linear-gradient(160deg,#141a1e,#0e0e0e);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px;}
   .profilecard .lbl{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:14px;}
@@ -222,7 +222,7 @@
   .rvlabel{font-size:13.5px;color:#eaf0f6;line-height:1.5;}
   .btn{width:100%;margin-top:9px;background:#fff;color:#000;border:none;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
   .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);}
-  .foot{padding:18px 24px 30px;text-align:center;font-size:11px;color:#48484a;line-height:1.7;}
+  .foot{padding:18px 24px 30px;text-align:center;font-size:11px;color:#8e8e93;line-height:1.7;}
 </style>
 </head>
 <body>
@@ -251,7 +251,7 @@
           <button class="opt" data-mode="review"><span class="ic">🔁</span><span class="lb">事後回顧</span></button>
         </div>
         <div class="gq">單位（選填）</div>
-        <input type="text" id="unitInput" class="gateinput" placeholder="例如：○○單位" autocomplete="off">
+        <input type="text" id="unitInput" class="gateinput" placeholder="例如：○○單位" aria-label="單位（選填）" autocomplete="off">
       </div>
       <button class="startbtn" id="gateBtn">我了解，並會依上述原則使用</button>
       <div class="credit">© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</div>
@@ -294,8 +294,8 @@
   </div>
 
   <div class="chat" id="chat">
-    <div class="chathead"><button class="bk" onclick="quitToMenu()">‹</button><div class="av" id="av">🙂</div><div><div class="nm" id="who"></div><div class="rel" id="rel"></div></div></div>
-    <div class="msgs" id="msgs"></div>
+    <div class="chathead"><button class="bk" aria-label="返回訊息列表" onclick="quitToMenu()">‹</button><div class="av" id="av">🙂</div><div><div class="nm" id="who"></div><div class="rel" id="rel"></div></div></div>
+    <div class="msgs" id="msgs" role="log" tabindex="0" aria-label="對話內容"></div>
     <div class="tray" id="tray" style="display:none;"><div class="pr" id="trayPr">你會怎麼回？</div></div>
   </div>
 
@@ -1084,7 +1084,7 @@ function renderMenu(){
   dx.onclick=()=>showDex();chatlist.appendChild(dx);
   const left=lv.filter(L=>!isDone(L.id)).length,unlocked=left<=0;
   const sr=document.createElement('div');sr.className='chatrow summary'+(unlocked?'':' locked');
-  sr.innerHTML='<div class="av">'+(unlocked?'📋':'🔒')+'</div><div class="ct"><div class="nm" style="color:'+(unlocked?'var(--gold)':'#666')+'">對方哪一招對你最有效</div><div class="pv">'+(unlocked?'四關都破了 · 點開看總結':'還差 '+left+' 關，就能解鎖')+'</div></div>';
+  sr.innerHTML='<div class="av">'+(unlocked?'📋':'🔒')+'</div><div class="ct"><div class="nm" style="color:'+(unlocked?'var(--gold)':'#8e8e93')+'">對方哪一招對你最有效</div><div class="pv">'+(unlocked?'四關都破了 · 點開看總結':'還差 '+left+' 關，就能解鎖')+'</div></div>';
   if(unlocked)sr.onclick=()=>showSummary();
   chatlist.appendChild(sr);
   const bag=bucket();
@@ -1094,9 +1094,23 @@ function renderMenu(){
     rv.onclick=()=>showResults();chatlist.appendChild(rv);
   }
   const cl=document.createElement('div');cl.style.cssText='padding:16px 18px;text-align:center;';
-  cl.innerHTML='<button style="background:none;border:none;color:#48484a;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline;">換一個人玩 · 清除紀錄</button>';
+  cl.innerHTML='<button style="background:none;border:none;color:#8e8e93;font-size:12px;padding:8px;cursor:pointer;font-family:inherit;text-decoration:underline;">換一個人玩 · 清除紀錄</button>';
   cl.querySelector('button').onclick=()=>{if(confirm('確定清除目前的作答紀錄？讓下一個人重新開始。')){clearStore();store=loadStore();renderMenu();}};
   chatlist.appendChild(cl);
+  makeRowsFocusable();
+}
+
+/* ---- 鍵盤與報讀支援：選項標示是否選取，訊息列表可用 Tab 與 Enter 操作 ---- */
+function syncPressed(){document.querySelectorAll('.opts .opt').forEach(o=>o.setAttribute('aria-pressed',o.classList.contains('on')?'true':'false'));}
+document.addEventListener('click',syncPressed);
+syncPressed();
+function makeRowsFocusable(){
+  chatlist.querySelectorAll('.chatrow').forEach(r=>{
+    r.setAttribute('role','button');
+    if(!r.onclick){r.setAttribute('aria-disabled','true');return;}
+    r.tabIndex=0;
+    r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click();}};
+  });
 }
 
 /* ---- 引擎 ---- */

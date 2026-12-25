@@ -563,7 +563,7 @@ function buildPost(age,g){
       {label:'刪掉對話，當作沒發生',v:'slip',fb:'想刪掉很正常。<br>現在還能回頭：刪了也一樣能找大人幫忙。',react:'（他還是一直傳訊息來）'}
     ]}},
     {scene:[
-      {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還是想自己處理。心裡一直有一個聲音：「都是我自己傳的。」'}}
+      {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還在猶豫要不要跟大人說。心裡一直有一個聲音：「都是我自己傳的。」'}}
     ],decide:{tac:'blame',options:[
       {label:'是'+he+'要的，錯的是'+he+'，不是我',v:'held',fb:'對。<br>就算是你傳的，錯的也是要的那個人。',react:'（你沒有那麼怕了）'},
       {label:'我也有錯，所以不能說',v:'grey',fb:'你會這樣想很正常…<br>但你不是犯錯的人，你是被騙的人。',react:'（那個聲音還在，但你可以不用聽它的）'},
@@ -750,7 +750,7 @@ function buildVideo(age,g){
       {label:'刪掉對話，當作沒發生',v:'slip',fb:'想刪掉很正常。<br>現在還能回頭：刪了也一樣能找大人幫忙。',react:'（他還是一直傳訊息來）'}
     ]}},
     {scene:[
-      {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還是想自己處理。心裡一直有一個聲音：「都是我自己傳的。」'}}
+      {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還在猶豫要不要跟大人說。心裡一直有一個聲音：「都是我自己傳的。」'}}
     ],decide:{tac:'blame',options:[
       {label:'是'+he+'要的，錯的是'+he+'，不是我',v:'held',fb:'對。<br>就算是你傳的，錯的也是要的那個人。他應該自己約束好自己。',react:'（你沒有那麼怕了）'},
       {label:'我也有錯，所以不能說',v:'grey',fb:'你會這樣想很正常…<br>但你不是犯錯的人。錯的是沒有約束自己的那個人。',react:'（那個聲音還在，但你可以不用聽它的）'},
@@ -920,7 +920,7 @@ function buildGame(age,g){
       {label:'刪掉對話，當作沒發生',v:'slip',fb:'想刪掉很正常。<br>現在還能回頭：刪了也一樣能找大人幫忙。',react:'（他還是一直傳訊息來）'}
     ]}},
     {scene:[
-      {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還是想自己處理。心裡一直有一個聲音：「都是我自己傳的。」'}}
+      {sys:{held:'你決定找人說。可是心裡還有一個聲音：「都是我自己傳的。」',soft:'你還在猶豫要不要跟大人說。心裡一直有一個聲音：「都是我自己傳的。」'}}
     ],decide:{tac:'blame',options:[
       {label:'是'+he+'要的，錯的是'+he+'，不是我',v:'held',fb:'對。<br>就算是你傳的，錯的也是要的那個人。他應該自己約束好自己。',react:'（你沒有那麼怕了）'},
       {label:'我也有錯，所以不能說',v:'grey',fb:'你會這樣想很正常…<br>但你不是犯錯的人。錯的是沒有約束自己的那個人。',react:'（那個聲音還在，但你可以不用聽它的）'},
@@ -1116,7 +1116,17 @@ function makeRowsFocusable(){
 /* ---- 引擎 ---- */
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),tray=document.getElementById('tray'),flash=document.getElementById('flash'),debrief=document.getElementById('debrief'),debriefBody=document.getElementById('debriefBody'),whoEl=document.getElementById('who'),avEl=document.getElementById('av'),relEl=document.getElementById('rel');
 let runToken=0;
-function startLevel(id){endFeedback(false);runToken++;curLevel=activeSet.levels.find(l=>l.id===id);picks=[];lastMood=null;curMotive=bucket().motiveLast||'bored';whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0,runToken);}
+/* 第四關從「那天，你還是傳了」開始。第三關玩過、而且沒有答應拍的孩子，先說明這是假設，不說成孩子傳過 */
+function withK4Intro(L){
+  if(!L||L.id!=='k4')return L;
+  const r3=asList(bucket().results.k3);
+  /* 第三關第 1 題只談普通自拍，不算 */
+  if(!r3.length||r3.some((p,i)=>i>0&&p&&p.v==='slip'&&!p.back))return L;
+  const [first,...rest]=L.beats;
+  const scene=first.scene.map(m=>m.jump?{jump:'換一種情況'}:(m.sys?{sys:'前面你沒有傳。這一關先假設：'+m.sys.replace('那天，你還是傳了。','如果那天傳了，')}:m));
+  return Object.assign({},L,{beats:[Object.assign({},first,{scene}),...rest]});
+}
+function startLevel(id){endFeedback(false);runToken++;curLevel=withK4Intro(activeSet.levels.find(l=>l.id===id));picks=[];lastMood=null;curMotive=bucket().motiveLast||'bored';whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0,runToken);}
 function quitToMenu(){endFeedback(false);runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');tray.style.display='none';renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function esc(t){return t;}
@@ -1312,11 +1322,16 @@ function offerBack(op,tk){
     bPause.onclick=async()=>{
       tray.style.display='none';
       addSys(PAUSE_BACK);
-      await typing(1300);if(tk!==runToken)return resolve(false);
-      addRow('them','你剛剛不是說好了嗎？');
-      await wait(700);if(tk!==runToken)return resolve(false);
+      await wait(900);if(tk!==runToken)return resolve(false);
+      addSys('（你找的那個人聽完說：「謝謝你跟我說。你先不用回，我陪你一起想。」）');
+      await wait(1600);if(tk!==runToken)return resolve(false);
       await presentFeedback('flash safe show','<div class="ic">↩️</div><div class="tx">不用馬上回他。<br>答應過，也可以先停下來找人說。<br><span style="font-size:.85em;opacity:.8">這關最後有「求助練習」，可以先想好第一句怎麼說。</span></div>');
       if(tk!==runToken)return resolve(false);
+      /* 找過人之後時間往前走，對方再出現，才不會像是求助了卻被罵 */
+      addJump('過了幾天，對方又傳訊息來');
+      await typing(1300);if(tk!==runToken)return resolve(false);
+      addRow('them','你之前不是說好了嗎？');
+      await wait(700);if(tk!==runToken)return resolve(false);
       await revealTac('again',tk,true);
       resolve('pause');
     };
@@ -1417,8 +1432,8 @@ function runDebrief(){
   const full='<details class="full"><summary>倒帶看完整拆解</summary><div class="sub" style="margin-top:12px;">這些手法就是設計成讓你看不出來。<b>被騙的人沒有錯，錯的是設局的人。</b></div>'+stHTML+'</details>';
   const tail=(L.noGrade||picks.some(p=>isPauseBack(p.back)))
     ? helpPracticeHTML()
-    : '<div class="reflect"><div class="rq"><b>想一個名字：</b>真的遇到時，你會找哪個大人？</div></div>';
-  debriefBody.innerHTML=pb+'<div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">'+L.takeaway.join('<br>')+'</div></div>'+(L.id==='k3'?NO_CONSENT:'')+motiveCard+full+tail+'<div class="help">'+HELP+'</div><button class="btn" onclick="startLevel(\''+L.id+'\')">再玩一次</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
+    : '<div class="reflect"><div class="rq"><b>想一個名字：</b>'+(session.mode==='review'?'現在，你想先跟哪個大人說？':'真的遇到時，你會找哪個大人？')+'</div></div>';
+  debriefBody.innerHTML=pb+'<div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">'+L.takeaway.join('<br>')+'</div></div>'+(L.id==='k3'?NO_CONSENT:'')+motiveCard+full+tail+'<div class="help">'+HELP+'</div><button class="btn" onclick="startLevel(\''+L.id+'\')">'+(session.mode==='review'?'再看一次':'再玩一次')+'</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>';
   debriefBody.parentElement.scrollTop=0;debrief.scrollTop=0;
   debrief.classList.add('show');
 }
